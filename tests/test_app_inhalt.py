@@ -69,7 +69,7 @@ def test_streuung_rechnet_auf_knopfdruck_und_zeigt_das_verdikt():
 
 
 def test_mathe_bloecke_je_gleichung_ein_dollar_block():
-    text = _expander(_app(), "📐 Mathematische Formulierung").markdown[0].value
+    text = _expander(_app(), "📐 Mathematische Formulierung").markdown[1].value          # [0] ist die erzeugte Lesehilfe
     teile = text.split("$$")
     assert len(teile) % 2 == 1 and len(teile) // 2 >= 5                  # gerade Zahl von $$, mindestens fünf Display-Gleichungen
     for block in teile[1::2]:

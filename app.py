@@ -87,6 +87,19 @@ Weiter unten: vier Experimente (Reiter), **🚧 Wo die Annahmen enden** und der 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wann-neu-anfangen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine Suche, die nach und nach Entscheidungen trifft, kann sich wegen einer ungeschickten frühen Wahl lange in derselben Ecke festhalten. Ein **Neustart** verwirft alle Entscheidungen und beginnt von vorn. Die unterwegs **gelernten Regeln** bleiben erhalten, der neue Versuch weiß also mehr als der alte. Weil vorher niemand weiß, wie lange ein Versuch dauern sollte, wechseln sich beim Plan nach Luby viele kurze mit wenigen langen Versuchen ab.
+
+Die Demo zählt Fehlschläge statt Sekunden. Bei Färbungen von Aufträgen auf Rampen helfen Neustarts nach diesem Plan in allen gemessenen Aufgaben, bei Zufallsformeln nur in einem Teil; in keiner Aufgabe überschreitet der Nachteil die vorher gesetzte Toleranz.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wann-neu-anfangen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktionieren Neustarts", expanded=True):
     st.markdown(
         """
@@ -316,6 +329,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wann-neu-anfangen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Formel in konjunktiver Normalform über Variablen $x_1,\dots,x_n$. Gesucht ist eine erfüllende Belegung oder der Nachweis, dass es keine gibt. Verglichen wird der Aufwand in Konflikten, nicht in Sekunden.
+
+| Symbol | Bedeutung |
+|---|---|
+| $t_i$ | das $i$-te Glied der Luby-Folge |
+| $u$ | Einheit der Luby-Strategie, zugleich erste Grenze der geometrischen Strategie |
+| $g_i$ | Grenze vor dem $i$-ten Neustart: so viele Konflikte seit dem vorigen Neustart müssen gezählt sein |
+| $f$ | Faktor der geometrischen Strategie |
+| $T_i$ | Konfliktzahl, bei der die $i$-te Grenze frühestens erreicht ist (Summe der Grenzen) |
+| $q$ | Median der Konflikte mit Neustarts durch Median ohne Neustarts |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wann-neu-anfangen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben und gesucht.** Gegeben ist eine Formel in konjunktiver Normalform mit Variablen $x_1, \dots, x_n$ und Klauseln aus Literalen. Gesucht ist eine erfüllende Belegung oder der Beweis, dass es keine gibt.
