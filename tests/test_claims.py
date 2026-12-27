@@ -14,6 +14,7 @@ import nst_constants as C
 import nst_evaluation as E
 import nst_instanzen as I
 import nst_scenario as S
+from nst_rng import SplitMix64
 
 FAE, ZUF = C.FAMILIE_FAERBUNG, C.FAMILIE_ZUFALL
 
@@ -115,6 +116,21 @@ def test_claim_zufall_luby_zaehlung_je_aufgabe(zeilen):
     assert max(zs, key=lambda z: z["q_luby"])["index"] == 9 and zs[9]["antwort"] == "erfüllbar"
     assert sum(1 for z in zs if z["antwort"] == "erfüllbar" and z["klasse_luby"] == E.HILFT) == 1
     assert sum(1 for z in zs if z["antwort"] == "unerfüllbar" and z["klasse_luby"] == E.HILFT) == 4
+
+
+def test_claim_zufall_luby_zaehlung_im_bootstrap(daten):
+    """Je Aufgabe die 30 Löser-Zufalls-Seeds mit Zurücklegen neu gezogen (2 000 Wiederholungen): Zählung „hilft“ im Median 4, 5%- bis 95%-Wert 2 bis 6."""
+    rng = SplitMix64(0)
+    zaehlungen = []
+    for _ in range(2000):
+        n = 0
+        for a in daten["mess"][ZUF]:
+            idx = [rng.below(30) for _ in range(30)]
+            q = statistics.median([a["luby"][i] for i in idx]) / statistics.median([a["keine"][i] for i in idx])
+            n += E.einordnung(q) == E.HILFT
+        zaehlungen.append(n)
+    zaehlungen.sort()
+    assert (zaehlungen[100], zaehlungen[1000], zaehlungen[1899]) == (2, 4, 6)
 
 
 def test_claim_zufall_median_der_aufgaben_mediane_und_p90(zeilen):

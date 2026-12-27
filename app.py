@@ -110,7 +110,7 @@ Danach entscheidet der Löser wieder von vorn, mit den inzwischen geänderten Ak
 | Strategie | Grenze: Konflikte bis zum nächsten Neustart | Stellschraube | Was sie erzeugt |
 |---|---|---|---|
 | **keine** | – | – | Die Suche läuft ohne Unterbrechung; Entscheidungen bleiben, bis ein Konflikt sie zurücknimmt. |
-| **Luby** | Einheit mal Luby-Glied: 1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 1, 1, 2, 4, 8, … mal Einheit | die Einheit (hier 1 bis 100; Messreihen: 32) | Viele kurze Läufe, dazwischen immer seltener ein langer; die Folge ist nach Luby, Sinclair und Zuckerman (1993) eine universelle Strategie für Las-Vegas-Algorithmen. |
+| **Luby** | Einheit mal Luby-Glied: 1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 1, 1, 2, 4, 8, … mal Einheit | die Einheit (hier 1 bis 100; Messreihen: 32) | Viele kurze Läufe, dazwischen immer seltener ein langer; die Folge ist nach Luby, Sinclair und Zuckerman (1993) eine universelle Strategie für Las-Vegas-Algorithmen. Der Satz gilt für unabhängige Läufe; ein CDCL-Neustart behält die gelernten Klauseln, für den Löser dieser Demo folgt daraus also keine Garantie. |
 | **geometrisch** | erste Grenze, danach jede mit 1,5 multipliziert und abgerundet | die erste Grenze (hier 1 bis 100; Messreihen: 100) und der Faktor (Reiter 4) | Wachsende Läufe: 100, 150, 225, 337, 506, 759, … |
 
 **Wann der Neustart stattfindet:** erst, wenn die Propagation ohne Konflikt geendet hat. Er folgt, sobald seit dem letzten Neustart mindestens die Grenze an Konflikten gezählt wurde
@@ -367,7 +367,7 @@ $$t_i = 2^{k-1} \quad \text{falls } i = 2^k - 1,$$
 
 $$t_i = t_{\,i - 2^{k-1} + 1} \quad \text{falls } 2^{k-1} \le i < 2^k - 1.$$
 
-Das ergibt $1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 1, 1, 2, 4, 8, \dots$. Die Strategie lässt den $i$-ten Lauf höchstens $g_i = u \cdot t_i$ Konflikte dauern.
+Das ergibt $1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 1, 1, 2, 4, 8, \dots$. Die Strategie gibt dem $i$-ten Lauf die Grenze $g_i = u \cdot t_i$. Ein Lauf kann mehr Konflikte zählen: Der Neustart folgt erst, wenn die Grenze erreicht ist, die Propagation ohne Konflikt endet und eine Entscheidung steht (am Handbeispiel bei Einheit 1 zählt der zweite Lauf 3 Konflikte bei $g_2 = 1$).
 
 **Geometrische Folge.** Mit der ersten Grenze $u$ und dem Faktor $f$ ist
 
